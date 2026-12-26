@@ -2,6 +2,7 @@
 name = "wizcopy"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
 description = "Copy files from a USB drive to your Mac faster than Finder"
 repository = "https://github.com/avinashadev/wizcopy"
 readme = "README.md"

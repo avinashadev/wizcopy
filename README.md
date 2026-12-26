@@ -99,3 +99,7 @@ Exit codes: `0` success, `1` something was not copied, `2` bad usage, `130` inte
 | `src/sys.rs` | macOS system calls |
 
 `cargo test` runs the tests.
+
+## License
+
+[MIT](LICENSE)
