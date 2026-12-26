@@ -1,0 +1,18 @@
+[package]
+name = "wizcopy"
+version = "0.1.0"
+edition = "2021"
+description = "Copy files from a USB drive to your Mac faster than Finder"
+repository = "https://github.com/avinashadev/wizcopy"
+readme = "README.md"
+keywords = ["macos", "copy", "usb", "cli"]
+categories = ["command-line-utilities", "filesystem"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
