@@ -33,8 +33,9 @@ One 994 MB file, same stick and Mac, average of 3 runs each, nothing cached befo
 | rclone 1.76.1, default | 155 MB/s | 6.40 s |
 | macOS built-in rsync (`-a --whole-file`) | 139 MB/s | 7.16 s |
 
-rclone verifies a checksum after each copy by default, which the other tools do not. The
-tuned run turns that off (`--ignore-checksum`) and uses 4 streams with 1 MB chunks.
+By default rclone verifies a checksum after each copy, which accounts for much of its
+time. The tuned run turns that off (`--ignore-checksum`) and uses 4 streams with 1 MB
+chunks. wizcopy ran without `--verify`.
 
 ### Limits
 
