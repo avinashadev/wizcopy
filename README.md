@@ -3,7 +3,7 @@
 Copies files from a USB drive to your Mac faster than Finder.
 
 Reading a USB drive one block at a time leaves it idle between requests. wizcopy
-keeps several reads queued and bypasses the page cache, so the drive stays busy.
+keeps several 1 MB reads queued, so the drive always has the next one waiting.
 
 ## Speed
 
@@ -36,6 +36,27 @@ One 994 MB file, same stick and Mac, average of 3 runs each, nothing cached befo
 By default rclone verifies a checksum after each copy, which accounts for much of its
 time. The tuned run turns that off (`--ignore-checksum`) and uses 4 streams with 1 MB
 chunks. wizcopy ran without `--verify`.
+
+### What makes it fast
+
+The same 994 MB file with one thing changed at a time, median of 3 runs each:
+
+| Version | Speed |
+|---|---|
+| **Default** (4 workers, 1 MB blocks) | **406 MB/s** |
+| 1 worker | 260 MB/s |
+| 2 workers | 406 MB/s |
+| 256 KB blocks | 366 MB/s |
+| 4 MB blocks | 356 MB/s |
+| Page cache on for reads | 406 MB/s |
+| Page cache on for writes | 405 MB/s |
+| No space reserved up front | 407 MB/s |
+| 1 worker, page cache on, no space reserved | 352 MB/s |
+
+The gain comes from overlapping reads and the 1 MB block size, which is the largest
+request macOS sends to this drive. Bypassing the page cache does not make the copy
+faster; it is meant to keep a large copy from pushing other data out of memory. It also
+turns off the system's read-ahead, which is why 1 worker alone is slower than a plain copy.
 
 ### Limits
 
