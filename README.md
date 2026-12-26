@@ -16,6 +16,28 @@ with nothing cached beforehand:
 | ~2 GB folders of large files (2 runs each) | 321 MB/s | 409 MB/s | 27% |
 | 23.5 GB file (1 run) | 336 MB/s | 389 MB/s | 16% |
 
+### Compared with other tools
+
+One 994 MB file, same stick and Mac, average of 3 runs each, nothing cached beforehand:
+
+| Tool | Speed | Time |
+|---|---|---|
+| **wizcopy 0.1.0** | **391 MB/s** | **2.55 s** |
+| GNU rsync 3.5.2 (`-a --whole-file`) | 365 MB/s | 2.72 s |
+| `ditto` | 360 MB/s | 2.76 s |
+| fcp 0.2.2 | 347 MB/s | 2.87 s |
+| xcp 0.24.9 | 339 MB/s | 2.94 s |
+| Finder | 311 MB/s | 3.20 s |
+| `cp` | 264 MB/s | 3.77 s |
+| rclone 1.76.1, tuned | 258 MB/s | 3.87 s |
+| rclone 1.76.1, default | 155 MB/s | 6.40 s |
+| macOS built-in rsync (`-a --whole-file`) | 139 MB/s | 7.16 s |
+
+rclone verifies a checksum after each copy by default, which the other tools do not. The
+tuned run turns that off (`--ignore-checksum`) and uses 4 streams with 1 MB chunks.
+
+### Limits
+
 That stick cannot be read faster than about 410 MB/s by any method tried, so the gain
 depends on your drive. Folders of many small files have not been benchmarked.
 
